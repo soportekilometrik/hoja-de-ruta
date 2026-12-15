@@ -82,6 +82,17 @@ h1{font-size:28px;font-weight:800;letter-spacing:-.015em;margin:2px 0 0;line-hei
 .go{width:48px;height:48px;border:0;border-radius:14px;background:var(--cta);color:#fff;display:grid;place-items:center;font-size:20px;flex:none;box-shadow:0 6px 14px #e0552a33}
 .mini{width:48px;height:48px;border:0;border-radius:14px;background:#ffffff10;color:var(--or);font-size:15px;font-weight:900;flex:none}
 .big-in{font-size:21px;font-weight:800;letter-spacing:.04em}
+.del{border:0;background:#ff453a26;color:var(--red);width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;font-size:19px;cursor:pointer}
+.okdel{display:block;width:100%;border:0;background:var(--red);color:#fff;font-size:16px;font-weight:700;border-radius:16px;padding:15px;margin-top:6px}
+.prev{background:#ff9d4d17;border:1px solid #ff9d4d45;border-radius:18px;padding:13px 14px;margin-top:16px}
+.prev b{display:block;font-size:15px}
+.prev span{display:block;color:var(--mut);font-size:13px;margin-top:3px;overflow-wrap:anywhere}
+.prev .pb{display:flex;gap:8px;margin-top:11px}
+.prev .pb button{flex:1;border:0;border-radius:12px;padding:11px;font-weight:700;font-size:15px}
+#prevNo,#aviNo{background:#ffffff14;color:var(--txt)}
+#prevSi{background:var(--grad);color:#1d1d1f}
+.prev.azul{background:#4f9dff17;border-color:#4f9dff45;margin-top:10px}
+#aviSi{background:var(--blue);color:#fff}
 .textlink{display:block;margin:22px auto 0;background:none;border:0;color:var(--red);font-size:14px;font-weight:600;padding:8px}
 
 /* códigos */
@@ -164,19 +175,19 @@ select.in option{background:#2a292b;color:#f5f5f7}
 .copy .len{display:block;margin-top:6px;font-size:12px;color:var(--mut2)}
 
 /* menú de descarga (sale desde abajo) */
-#bs{position:fixed;inset:0;z-index:40}
-#bs .bg{position:absolute;inset:0;background:#000a;opacity:0;transition:opacity .2s}
-#bs .card{position:absolute;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:#2a292b;border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;
+#bs,#cf{position:fixed;inset:0;z-index:40}
+#bs .bg,#cf .bg{position:absolute;inset:0;background:#000a;opacity:0;transition:opacity .2s}
+#bs .card,#cf .card{position:absolute;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:#2a292b;border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;
   padding:10px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .25s cubic-bezier(.2,.9,.3,1)}
-#bs.open .bg{opacity:1}
-#bs.open .card{transform:none}
-#bs .grab{width:38px;height:5px;border-radius:9px;background:#ffffff26;margin:0 auto 14px}
-#bs h3{margin:0 4px;font-size:17px}
-#bs .sub{margin:2px 4px 12px;color:var(--mut);font-size:13px}
-#bs .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:#ffffff0a;border-radius:16px;padding:12px 14px;margin-top:8px;min-height:64px}
-#bs .opt b{display:block;font-size:15.5px}
-#bs .opt span{display:block;color:var(--mut);font-size:13px}
-#bs .cancel{display:block;width:100%;border:0;background:none;color:var(--mut);font-size:15px;font-weight:600;padding:14px 0 2px}
+#bs.open .bg,#cf.open .bg{opacity:1}
+#bs.open .card,#cf.open .card{transform:none}
+#bs .grab,#cf .grab{width:38px;height:5px;border-radius:9px;background:#ffffff26;margin:0 auto 14px}
+#bs h3,#cf h3{margin:0 4px;font-size:17px}
+#bs .sub,#cf .sub{margin:2px 4px 12px;color:var(--mut);font-size:13px}
+#bs .opt,#cf .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:#ffffff0a;border-radius:16px;padding:12px 14px;margin-top:8px;min-height:64px}
+#bs .opt b,#cf .opt b{display:block;font-size:15.5px}
+#bs .opt span,#cf .opt span{display:block;color:var(--mut);font-size:13px}
+#bs .cancel,#cf .cancel{display:block;width:100%;border:0;background:none;color:var(--mut);font-size:15px;font-weight:600;padding:14px 0 2px}
 
 /* ok */
 #okFx{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#1d1d1fe8;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -218,6 +229,13 @@ mark{background:#ffb35c44;color:inherit;border-radius:4px}
 #print .obs b{font-size:14pt}
 #print .obs .pts{position:absolute;left:4pt;right:4pt;bottom:3pt;font-size:8pt;color:#333;white-space:normal;line-height:1.3}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hoja de Ruta">
 </head>
 <body>
 
@@ -240,6 +258,7 @@ mark{background:#ffb35c44;color:inherit;border-radius:4px}
   <symbol id="i-copy" viewBox="0 0 24 24"><path fill="currentColor" d="M8 3h11a2 2 0 0 1 2 2v11h-2V5H8zM5 7h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm0 2v11h10V9z"/></symbol>
   <symbol id="i-warn" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l10.4 18H1.6zm-1 7v5h2V9zm0 7v2h2v-2z"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24"><path fill="currentColor" d="M4 17.2V20h2.8l9.9-9.9-2.8-2.8zm15.7-9.4a1 1 0 0 0 0-1.4l-2.1-2.1a1 1 0 0 0-1.4 0l-1.6 1.6 2.8 2.8z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4zM6 9h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zm3.5 2v8h1.6v-8zm3.4 0v8h1.6v-8z"/></symbol>
 </svg>
 
 <!-- SELECTOR DE SECCIÓN (arriba del todo) -->
@@ -333,6 +352,17 @@ mark{background:#ffb35c44;color:inherit;border-radius:4px}
     <span class="ptsPill" id="selPts">0 pts</span>
   </div>
 
+  <div class="prev hide" id="prev">
+    <b>¿Poner los mismos códigos que la TDC anterior?</b>
+    <span id="prevTxt"></span>
+    <div class="pb"><button id="prevNo">No</button><button id="prevSi">Sí, ponerlos</button></div>
+  </div>
+  <div class="prev azul hide" id="avi">
+    <b>¿Es un aviso?</b>
+    <span>Si dices que sí, en el PDF saldrá «AVISO» en una casilla de códigos. No suma puntos.</span>
+    <div class="pb"><button id="aviNo">No</button><button id="aviSi">Sí, es un aviso</button></div>
+  </div>
+
   <div class="group pad" style="margin-top:16px">
     <div class="chips" id="sel"></div>
     <div class="row" style="margin-top:12px">
@@ -374,6 +404,8 @@ mark{background:#ffb35c44;color:inherit;border-radius:4px}
     <div class="tile"><span>Días trabajados</span><b id="rDias">0</b><em id="rTdcs"></em></div>
     <div class="tile"><span>Mejor día</span><b id="rMejor">–</b><em id="rMejorF"></em></div>
     <div class="tile"><span>Media por TDC</span><b id="rMediaT">–</b><em>&nbsp;</em></div>
+    <div class="tile"><span>Avisos</span><b id="rAvisos">0</b><em id="rAvisosE">&nbsp;</em></div>
+    <div class="tile"><span>Citas</span><b id="rCitas">0</b><em>No suman puntos</em></div>
   </div>
 
   <div class="gtitle"><span>Días del mes</span></div>
@@ -391,14 +423,22 @@ mark{background:#ffb35c44;color:inherit;border-radius:4px}
 
 <!-- 6. DETALLE DE UN DÍA -->
 <section id="s-det" class="scr hide">
-  <div class="top"><button class="round" id="detBack"><svg><use href="#i-back"/></svg></button><h1 id="detTit" style="font-size:20px;margin:0"></h1></div>
+  <div class="top"><button class="round" id="detBack"><svg><use href="#i-back"/></svg></button><h1 id="detTit" style="font-size:20px;margin:0"></h1><button class="round" id="detEdit" title="Cambiar datos del día"><svg><use href="#i-edit"/></svg></button></div>
   <div class="hero">
     <div class="l1"><svg><use href="#i-users"/></svg><span id="detQuien"></span><span class="tag" id="detJor"></span></div>
     <div class="big"><b id="detPts"></b><span>puntos</span></div>
     <div class="sub" id="detSub"></div>
   </div>
-  <div class="group" id="detList"></div>
-  <div class="note" style="text-align:center">Pulsa ✕ para borrar una TDC equivocada. Los puntos de las demás no cambian.</div>
+  <div class="group pad">
+    <span class="lbl">Añadir TDC a este día</span>
+    <div class="row">
+      <input class="in big-in" id="detTdcIn" inputmode="numeric" autocomplete="off" placeholder="Nº de TDC" enterkeyhint="next">
+      <button class="go" id="detTdcGo" title="Añadir TDC"><svg><use href="#i-plus"/></svg></button>
+    </div>
+  </div>
+  <div class="gtitle"><span>TDCs de este día</span><span id="detCount"></span></div>
+  <div class="group" id="detList" style="margin-top:8px"></div>
+  <div class="note" style="text-align:center">Toca una TDC para cambiar sus códigos, o la papelera roja para borrarla. Con el lápiz de arriba cambias la fecha, los nombres, el lugar o la jornada. Los puntos se recalculan solos.</div>
   <button class="textlink" id="delDia">Borrar este día entero</button>
 </section>
 
@@ -425,6 +465,16 @@ mark{background:#ffb35c44;color:inherit;border-radius:4px}
     <button class="cancel" data-dl="no">Cancelar</button>
   </div>
 </div>
+<div id="cf" class="hide">
+  <div class="bg"></div>
+  <div class="card">
+    <div class="grab"></div>
+    <h3 id="cfTit"></h3>
+    <div class="sub" id="cfSub"></div>
+    <button class="okdel" id="cfOk">Borrar</button>
+    <button class="cancel" id="cfNo">Cancelar</button>
+  </div>
+</div>
 <div id="toast"></div>
 <div id="print"></div>
 
@@ -437,6 +487,9 @@ const PUNTOS=[
 ["5672","Ficha de datos en campo sobre APP movilidad",0.19],["5673","Complemento Comp. AF EDM Directo VI (viviendas ilegales)",0.4],["5674","Obtención datos de cliente (Nombre, DNI, Dirección, Tfno)",0.9],["5675","Reconocimiento de deuda firmado por el cliente, con datos bancarios",2.7],["5740","Suplemento por trabajo en parejas",1.4],["5741","Análisis de curva de carga telemedidos",1],["5742","Suplemento por trabajos en altura",4],["5743","Suplemento trabajos en arqueta o C.T./C.D.",2.5],["5744","Compensación cambio de plazo tdc con origen reclamación",0.5],["5745","Revisión Instalación Interior",3],["5746","Montar Cont/Cont-Reg BT directo > 15 kW",1.2],["5747","Desmontar Cont/Cont-Reg BT direct >15 Kw",0.8],["5879","Suplemento por operaciones adicionales al corte",0.9],["5882","Acompañamiento FFCCSE",0.1],
 ["701x27","Suplem inspec por DI a partir de 10 D.I. +27",2.7],["701x29","Suplem inspec por DI a partir de 10 D.I. +29",2.9],["706x2","Trabajos con TPO x 2",2],["FCSx1","Acompañamiento Fuerzas y Cuerpos Seguridad // Horas en otros trabajos",3.4],["OF","Venir a oficina",1]
 ];
+// Marcas que no son de la tabla: salen en el PDF en las casillas de códigos y NO suman puntos
+const MARCAS=["CITA","AVISO"];
+PUNTOS.unshift(["CITA","Cita · no realizada: no suma puntos ni cuenta en la media",0],["AVISO","Aviso · no suma puntos",0]);
 // Nombres antiguos: si escribes 4660 entiende 660, y las rutas ya guardadas se cambian solas.
 const RENOMBRA={"4660":"660","4661":"661","4662":"662","4663":"663","4660>V":"660>V","4661>V":"661>V"};
 
@@ -447,7 +500,15 @@ const fmt=n=>(Math.round(n*100)/100).toLocaleString("es-ES",{maximumFractionDigi
 const PTS={};PUNTOS.forEach(([c,d,p])=>PTS[c]={d,p});
 const pts=c=>PTS[c]?PTS[c].p:0;
 const sum=cs=>cs.reduce((a,c)=>a+pts(c),0);
-const ptsDia=d=>sum(d.tdcs.flatMap(t=>t.codes));
+// Una TDC con CITA no se ha realizado: no suma puntos ni cuenta como TDC hecha (ni en las medias)
+const esCita=t=>t.codes.includes("CITA");
+const ptsTdc=t=>esCita(t)?0:sum(t.codes);
+const ptsDia=d=>d.tdcs.reduce((a,t)=>a+ptsTdc(t),0);
+const nReal=d=>d.tdcs.filter(t=>!esCita(t)).length;
+const nCitas=d=>d.tdcs.length-nReal(d);
+const nAvisos=d=>d.tdcs.filter(t=>t.codes.includes("AVISO")).length;
+const nAv=n=>n+" aviso"+(n===1?"":"s"), nCi=n=>n+" cita"+(n===1?"":"s");
+const nTD=d=>{const a=nAvisos(d),c=nCitas(d);return nT(nReal(d))+(a?" · "+nAv(a):"")+(c?" · "+nCi(c):"");};
 const hoy=()=>{const t=new Date();return new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const fcorta=iso=>iso.split("-").reverse().join("/");
 const fexcel=iso=>{const[y,m,d]=iso.split("-");return `${+d}/${+m}/${y}`;};
@@ -519,12 +580,13 @@ document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{
 });
 
 // ===== 1. INICIO DEL DÍA =====
-let editandoDia=false,jorSel="100";
-function abrirDia(editar){
+let editandoDia=false,jorSel="100",DIAED=null;
+function abrirDia(editar,dia){
   editandoDia=!!editar;
-  const d=editar?S.dia:null;
+  DIAED=editar?(dia||S.dia):null;
+  const d=DIAED;
   $("#diaTit").textContent=editar?"Datos del día":"Nuevo día";
-  $("#diaFechaTxt").textContent=cap(flarga(hoy()));
+  $("#diaFechaTxt").textContent=cap(flarga(d?d.fecha:hoy()));
   $("#dFecha").value=d?d.fecha:hoy();
   $("#dLugar").value=d?d.lugar:(S.lugar||"");
   pintaNombres(d?d.nombres:(S.nombres&&S.nombres.length?S.nombres:[""]));
@@ -540,18 +602,20 @@ function pintaNombres(lista){
   $("#addNom").classList.toggle("hide",lista.length>=3);
 }
 const leeNombres=()=>[...document.querySelectorAll(".nom")].map(i=>i.value.trim());
-$("#addNom").onclick=()=>{pintaNombres([...leeNombres(),""]);const ins=document.querySelectorAll(".nom");ins[ins.length-1].focus();};
+$("#addNom").onclick=()=>{pintaNombres([...leeNombres(),""]);};
 $("#nombres").onclick=e=>{const b=e.target.closest("[data-rmnom]");if(!b)return;const l=leeNombres();l.splice(+b.dataset.rmnom,1);pintaNombres(l);};
 $("#dLugar").onkeydown=e=>{if(e.key==="Enter")e.target.blur();};
-$("#cancelDia").onclick=()=>go("tdc");
+// Al guardar o cancelar vuelves a donde estabas (Hoy o el día del histórico)
+function volverDeDia(){if(DIAED&&DIAED!==S.dia)abrirDetalle(DIAED.id,detDesde);else go("tdc");}
+$("#cancelDia").onclick=volverDeDia;
 $("#empezar").onclick=()=>{
   const nombres=leeNombres().filter(Boolean);
   const lugar=$("#dLugar").value.trim();
   const f=$("#dFecha").value||hoy();
   if(!nombres.length){toast("Pon al menos un nombre");return;}
   if(!lugar){toast("Pon el lugar");return;}
-  S.nombres=nombres;S.lugar=lugar;S.jornada=jorSel;
-  if(editandoDia)Object.assign(S.dia,{nombres,lugar,fecha:f,jornada:jorSel});
+  if(!editandoDia||DIAED===S.dia){S.nombres=nombres;S.lugar=lugar;S.jornada=jorSel;}
+  if(editandoDia){Object.assign(DIAED,{nombres,lugar,fecha:f,jornada:jorSel});save();toast("Día guardado");return volverDeDia();}
   else S.dia={id:Date.now().toString(36),creado:hoy(),fecha:f,nombres,lugar,jornada:jorSel,tdcs:[]};
   save();go("tdc");
 };
@@ -560,7 +624,7 @@ $("#empezar").onclick=()=>{
 function filaTdc(t,click,borrar){
   return `<div class="grow" ${click?`data-tdc="${t.id}"`:'style="cursor:default"'}><div class="ico green">${ic("check")}</div>
     <div class="t"><b>${esc(t.tdc)}</b><span>${t.codes.map(esc).join(" · ")}</span></div>
-    <div class="r">${fmt(sum(t.codes))}</div>${click?'<span class="chev">›</span>':""}${borrar?`<button class="x" data-deltdc="${t.id}" title="Borrar esta TDC" style="width:38px;height:38px">✕</button>`:""}</div>`;
+    <div class="r">${esCita(t)?'<span style="color:var(--mut)">Cita</span>':fmt(ptsTdc(t))}</div>${borrar?`<button class="del" data-deltdc="${t.id}" title="Borrar esta TDC">${ic("trash")}</button>`:click?'<span class="chev">›</span>':""}</div>`;
 }
 function renderTdc(){
   const d=S.dia,p=ptsDia(d);
@@ -568,27 +632,29 @@ function renderTdc(){
   $("#hQuien").textContent=d.nombres.join(" y ");
   $("#hJor").textContent="Jornada "+jorDe(d)+"%";
   $("#hPts").textContent=fmt(p);
-  $("#hSub").textContent=d.tdcs.length?`${nT(d.tdcs.length)} hechas hoy`:"Aún no hay TDCs";
+  $("#hSub").textContent=d.tdcs.length?`${nT(nReal(d))} hechas hoy${nCitas(d)?` · ${nCitas(d)} cita${nCitas(d)===1?"":"s"}`:""}`:"Aún no hay TDCs";
   $("#tCount").textContent=d.tdcs.length?`${fmt(p)} pts`:"";
-  $("#hoyList").innerHTML=d.tdcs.length?d.tdcs.slice().reverse().map(t=>filaTdc(t,true)).join("")
+  $("#hoyList").innerHTML=d.tdcs.length?d.tdcs.slice().reverse().map(t=>filaTdc(t,true,true)).join("")
     :`<div class="empty">Escribe arriba la primera TDC</div>`;
 }
 $("#editDia").onclick=()=>abrirDia(true);
 $("#tdcGo").onclick=()=>{
   const v=$("#tdcIn").value.trim();
-  if(!v){toast("Escribe el número de TDC");$("#tdcIn").focus();return;}
+  if(!v){toast("Escribe el número de TDC");return;}
   const ya=S.dia.tdcs.find(t=>t.tdc===v);
   if(ya&&!confirm(`La TDC ${v} ya está hoy. ¿Quieres corregirla?\n(Cancelar = añadirla otra vez)`))abrirCodigos({tdc:v,codes:[]});
   else abrirCodigos(ya||{tdc:v,codes:[]});
 };
 $("#tdcIn").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#tdcGo").click();}};
-$("#hoyList").onclick=e=>{const it=e.target.closest("[data-tdc]");if(!it)return;abrirCodigos(S.dia.tdcs.find(t=>t.id===it.dataset.tdc));};
+$("#hoyList").onclick=e=>{
+  const b=e.target.closest("[data-deltdc]");if(b){borraTdc(S.dia,b.dataset.deltdc).then(ok=>{if(ok)renderTdc();});return;}
+  const it=e.target.closest("[data-tdc]");if(!it)return;abrirCodigos(S.dia.tdcs.find(t=>t.id===it.dataset.tdc));};
 // Botón Descargar: menú con PDF o imagen
 let DL=null;
 $("#btnPdf").onclick=()=>{
   const d=vis()==="det"?DET:S.dia;
   if(!d||!d.tdcs.length){toast("Todavía no hay TDCs hoy");return;}
-  DL=d;$("#bsSub").textContent=`${cap(flarga(d.fecha))} · ${nT(d.tdcs.length)} · ${fmt(ptsDia(d))} pts`;
+  DL=d;$("#bsSub").textContent=`${cap(flarga(d.fecha))} · ${nTD(d)} · ${fmt(ptsDia(d))} pts`;
   const b=$("#bs");b.classList.remove("hide");requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add("open")));
 };
 function cierraMenu(){const b=$("#bs");if(b.classList.contains("hide"))return false;b.classList.remove("open");setTimeout(()=>b.classList.add("hide"),250);return true;}
@@ -602,14 +668,44 @@ $("#bs").addEventListener("click",e=>{
 
 // ===== 3. CÓDIGOS =====
 let C=null;
-function abrirCodigos(t){
-  C={id:t.id||null,tdc:t.tdc,codes:[...t.codes]};
+function abrirCodigos(t,dia){
+  dia=dia||S.dia;
+  C={id:t.id||null,tdc:t.tdc,codes:[...t.codes],dia,pasado:dia!==S.dia};
   $("#codTit").textContent="TDC "+t.tdc;
   $("#q").value="";$("#codIn").value="";pista();
   $("#delTdc").classList.toggle("hide",!C.id);
+  pintaPrev();
   go("cod");renderCod();
-  setTimeout(()=>$("#codIn").focus(),200);
 }
+// ¿Copiar los códigos de la TDC anterior? Solo al crear una TDC nueva.
+let PREV=null;
+function tdcAnterior(){
+  if(C.id)return null;
+  const l=C.dia.tdcs;if(l.length)return {t:l[l.length-1],otroDia:false};
+  if(C.pasado)return null;
+  const d=S.hist.slice().sort((a,b)=>b.fecha.localeCompare(a.fecha)).find(x=>x.tdcs.length);
+  return d?{t:d.tdcs[d.tdcs.length-1],otroDia:d.fecha}:null;
+}
+function pintaPrev(){
+  const a=tdcAnterior(),cs=a?a.t.codes.filter(c=>!MARCAS.includes(c)):[];
+  PREV=cs.length?{tdc:a.t.tdc,codes:cs}:null;
+  $("#prev").classList.toggle("hide",!PREV);
+  if(PREV)$("#prevTxt").textContent=`TDC ${PREV.tdc}${a.otroDia?" (del "+fcorta(a.otroDia)+")":""}: ${PREV.codes.join(" · ")} · ${fmt(sum(PREV.codes))} pts`;
+  $("#avi").classList.toggle("hide",!!C.id||C.codes.includes("AVISO"));
+}
+$("#aviSi").onmousedown=e=>e.preventDefault();
+$("#aviNo").onmousedown=e=>e.preventDefault();
+$("#aviSi").onclick=()=>{if(!C.codes.includes("AVISO"))C.codes.push("AVISO");$("#avi").classList.add("hide");renderCod();toast("Marcada como aviso · no suma puntos");};
+$("#aviNo").onclick=()=>{$("#avi").classList.add("hide");};
+$("#prevSi").onmousedown=e=>e.preventDefault();
+$("#prevNo").onmousedown=e=>e.preventDefault();
+$("#prevSi").onclick=()=>{
+  if(!PREV)return;
+  PREV.codes.forEach(c=>{if(!C.codes.includes(c))C.codes.push(c);});
+  $("#prev").classList.add("hide");renderCod();
+  toast(`Códigos de la TDC ${PREV.tdc} puestos · ahora puedes quitar o añadir`);
+};
+$("#prevNo").onclick=()=>{$("#prev").classList.add("hide");};
 const buscaCodigo=v=>{let k=v.replace(/\s+/g,"").toLowerCase();const a=Object.keys(RENOMBRA).find(x=>x.toLowerCase()===k);if(a)k=RENOMBRA[a].toLowerCase();return PUNTOS.map(p=>p[0]).find(c=>c.toLowerCase()===k)||null;};
 function pista(){
   const v=$("#codIn").value.trim(),h=$("#codHint");
@@ -620,26 +716,26 @@ function pista(){
 }
 function anadirEscrito(){
   const v=$("#codIn").value.trim();
-  if(!v){toast("Escribe un código");$("#codIn").focus();return;}
+  if(!v){toast("Escribe un código");return;}
   let c=buscaCodigo(v);
   if(!c){
     if(!confirm(`El código ${v} no está en la tabla de puntos.\n¿Añadirlo igualmente? (contará 0 puntos)`))return;
     c=v.toUpperCase();
   }
   if(C.codes.includes(c))toast(`El ${c} ya está puesto`);else C.codes.push(c);
-  $("#codIn").value="";pista();renderCod();$("#codIn").focus();
+  $("#codIn").value="";pista();renderCod();
 }
 $("#codIn").oninput=pista;
 $("#codIn").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();anadirEscrito();}};
 $("#codAdd").onmousedown=e=>e.preventDefault();   // que el teclado no se cierre al pulsar ＋
 $("#vBtn").onmousedown=e=>e.preventDefault();
 $("#codAdd").onclick=anadirEscrito;
-$("#vBtn").onclick=()=>{const i=$("#codIn");if(!/>v$/i.test(i.value))i.value=i.value.trim()+">V";pista();i.focus();};
+$("#vBtn").onclick=()=>{const i=$("#codIn");if(!/>v$/i.test(i.value))i.value=i.value.trim()+">V";pista();};
 
 function renderSel(){
   $("#sel").innerHTML=C.codes.length?C.codes.map(c=>`<button class="chip" data-rm="${esc(c)}">${esc(c)} <small>${fmt(pts(c))}</small><i>✕</i></button>`).join("")
     :`<span style="color:var(--mut);font-size:13.5px">Sin códigos todavía</span>`;
-  $("#selPts").textContent=fmt(sum(C.codes))+" pts";
+  $("#selPts").textContent=C.codes.includes("CITA")?"Cita · 0 pts":fmt(sum(C.codes))+" pts";
   $("#listo").disabled=!C.codes.length;
 }
 function renderLista(){
@@ -659,27 +755,30 @@ $("#all").onclick=e=>{
   renderSel();r.classList.toggle("on",C.codes.includes(c));
 };
 $("#sel").onclick=e=>{const b=e.target.closest("[data-rm]");if(!b)return;C.codes=C.codes.filter(x=>x!==b.dataset.rm);renderCod();};
-$("#codBack").onclick=()=>{if(C.codes.length&&!C.id&&!confirm("¿Salir sin guardar esta TDC?"))return;go("tdc");};
-$("#delTdc").onclick=()=>{if(!confirm(`¿Borrar la TDC ${C.tdc} de hoy?`))return;S.dia.tdcs=S.dia.tdcs.filter(t=>t.id!==C.id);save();go("tdc");};
+// Vuelve a donde estabas: a "Hoy" o al día del histórico que estabas mirando
+function vuelveDeCodigos(){if(C&&C.pasado){if(C.dia.tdcs.length)abrirDetalle(C.dia.id,detDesde);else go(detDesde);}else go("tdc");}
+$("#codBack").onclick=()=>{if(C.codes.length&&!C.id&&!confirm("¿Salir sin guardar esta TDC?"))return;vuelveDeCodigos();};
+$("#delTdc").onclick=async()=>{if(await borraTdc(C.dia,C.id))vuelveDeCodigos();};
 $("#listo").onclick=()=>{
   if(!C.codes.length)return;
   document.activeElement&&document.activeElement.blur();
-  if(C.id){S.dia.tdcs.find(x=>x.id===C.id).codes=C.codes;}
-  else S.dia.tdcs.push({id:Date.now().toString(36),tdc:C.tdc,codes:C.codes});
+  if(C.id){C.dia.tdcs.find(x=>x.id===C.id).codes=C.codes;}
+  else C.dia.tdcs.push({id:Date.now().toString(36),tdc:C.tdc,codes:C.codes});
   C.codes.forEach(c=>S.uso[c]=(S.uso[c]||0)+1);
   save();
-  $("#okTxt").innerHTML=`TDC ${esc(C.tdc)} · +${fmt(sum(C.codes))} pts<span>${fmt(ptsDia(S.dia))} pts hoy</span>`;
+  $("#okTxt").innerHTML=`TDC ${esc(C.tdc)} · ${C.codes.includes("CITA")?"cita":"+"+fmt(sum(C.codes))+" pts"}<span>${fmt(ptsDia(C.dia))} pts ${C.pasado?"ese día":"hoy"}</span>`;
   const fx=$("#okFx");fx.classList.add("show");
-  setTimeout(()=>{fx.classList.remove("show");$("#tdcIn").value="";go("tdc");},1000);
+  setTimeout(()=>{fx.classList.remove("show");$("#tdcIn").value="";vuelveDeCodigos();},1000);
 };
 
 // ===== 4. RESUMEN DE PUNTOS =====
 function todosLosDias(){return (S.dia&&S.dia.tdcs.length?[S.dia]:[]).concat(S.hist.slice().sort((a,b)=>b.fecha.localeCompare(a.fecha)));}
 let mesVisto=hoy().slice(0,7);
 function cuentas(dias){
-  const total=dias.reduce((a,d)=>a+ptsDia(d),0), tdcs=dias.reduce((a,d)=>a+d.tdcs.length,0);
+  const total=dias.reduce((a,d)=>a+ptsDia(d),0), tdcs=dias.reduce((a,d)=>a+nReal(d),0);
+  const avisos=dias.reduce((a,d)=>a+nAvisos(d),0), citas=dias.reduce((a,d)=>a+nCitas(d),0);
   const jornadas=dias.reduce((a,d)=>a+(+jorDe(d))/100,0);
-  return {total,tdcs,n:dias.length,media:dias.length?total/dias.length:0,mediaJ:jornadas?total/jornadas:0,todasCompletas:dias.every(d=>jorDe(d)==="100")};
+  return {total,tdcs,avisos,citas,n:dias.length,media:dias.length?total/dias.length:0,mediaJ:jornadas?total/jornadas:0,todasCompletas:dias.every(d=>jorDe(d)==="100")};
 }
 function renderRes(){
   const todos=todosLosDias();
@@ -691,7 +790,7 @@ function renderRes(){
   $("#mNext").disabled=esActual;
   $("#rL1").textContent=esActual?"Llevas este mes":"Total del mes";
   $("#rTotal").textContent=fmt(k.total);
-  $("#rSub").textContent=k.n?`en ${nD(k.n)} · ${nT(k.tdcs)}`:"Sin rutas este mes";
+  $("#rSub").textContent=k.n?`en ${nD(k.n)} · ${nT(k.tdcs)}${k.avisos?" · "+nAv(k.avisos):""}`:"Sin rutas este mes";
   $("#rMedia").innerHTML=k.n?`${fmt(k.media)}<small>pts</small>`:"–";
   $("#rMediaJ").textContent=k.n&&!k.todasCompletas&&k.mediaJ?`${fmt(k.mediaJ)} a jornada completa`:" ";
   $("#rDias").textContent=k.n;
@@ -700,13 +799,16 @@ function renderRes(){
   $("#rMejor").innerHTML=mejor?`${fmt(ptsDia(mejor))}<small>pts</small>`:"–";
   $("#rMejorF").textContent=mejor?cap(fecha(mejor.fecha,{weekday:"short",day:"numeric"})):" ";
   $("#rMediaT").innerHTML=k.tdcs?`${fmt(k.total/k.tdcs)}<small>pts</small>`:"–";
+  $("#rAvisos").textContent=k.avisos;
+  $("#rAvisosE").textContent=k.avisos&&k.tdcs?`de ${nT(k.tdcs)} hecha${k.tdcs===1?"":"s"}`:" ";
+  $("#rCitas").textContent=k.citas;
   $("#rList").innerHTML=dias.length?dias.map(d=>`<div class="grow" data-dia="${d.id}">
       <div class="ico ${d===S.dia?"orange":"gray"}">${+d.fecha.slice(8)}</div>
-      <div class="t"><b>${d===S.dia?"Hoy":cap(fecha(d.fecha,{weekday:"long"}))} · ${esc(d.lugar)}</b><span>${nT(d.tdcs.length)} · Jornada ${jorDe(d)}%</span></div>
+      <div class="t"><b>${d===S.dia?"Hoy":cap(fecha(d.fecha,{weekday:"long"}))} · ${esc(d.lugar)}</b><span>${nTD(d)} · Jornada ${jorDe(d)}%</span></div>
       <div class="r">${fmt(ptsDia(d))}</div><span class="chev">›</span></div>`).join("")
     :`<div class="empty">Este mes no hay rutas guardadas</div>`;
   const t=cuentas(todos);
-  $("#rAll").innerHTML=t.n?`Desde el principio: <b>${fmt(t.total)} pts</b> en ${nD(t.n)} · media <b>${fmt(t.media)}</b> por día`:"";
+  $("#rAll").innerHTML=t.n?`Desde el principio: <b>${fmt(t.total)} pts</b> en ${nD(t.n)} · media <b>${fmt(t.media)}</b> por día${t.avisos?` · <b>${nAv(t.avisos)}</b>`:""}`:"";
 }
 function mueveMes(n){const[y,m]=mesVisto.split("-").map(Number);const d=new Date(y,m-1+n,1);mesVisto=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;renderRes();}
 $("#mPrev").onclick=()=>mueveMes(-1);
@@ -720,13 +822,16 @@ function renderHist(){
   $("#histList").innerHTML=dias.length?dias.map(d=>{
     const hit=q?d.tdcs.find(t=>norm(t.tdc).includes(q)):null;
     return `<div class="grow" data-dia="${d.id}"><div class="ico ${d===S.dia?"orange":"gray"}">${+d.fecha.slice(8)}</div>
-      <div class="t"><b>${d===S.dia?"Hoy · ":""}${esc(cap(fecha(d.fecha,{weekday:"short",day:"numeric",month:"short",year:"numeric"})))}</b><span>${esc(d.lugar)} · ${esc(d.nombres.join(" y "))} · ${nT(d.tdcs.length)}</span>${hit?`<span>Contiene la TDC <mark>${esc(hit.tdc)}</mark></span>`:""}</div>
-      <div class="r">${fmt(ptsDia(d))}</div><span class="chev">›</span></div>`;
+      <div class="t"><b>${d===S.dia?"Hoy · ":""}${esc(cap(fecha(d.fecha,{weekday:"short",day:"numeric",month:"short",year:"numeric"})))}</b><span>${esc(d.lugar)} · ${esc(d.nombres.join(" y "))} · ${nTD(d)}</span>${hit?`<span>Contiene la TDC <mark>${esc(hit.tdc)}</mark></span>`:""}</div>
+      <div class="r">${fmt(ptsDia(d))}</div><button class="del" data-deldia="${d.id}" title="Borrar este día">${ic("trash")}</button></div>`;
   }).join(""):`<div class="empty">${q?"Ninguna ruta coincide.":"Aquí irán apareciendo tus rutas."}</div>`;
 }
 $("#hq").oninput=renderHist;
 $("#hq").onkeydown=e=>{if(e.key==="Enter")e.target.blur();};
-$("#histList").onclick=e=>{const it=e.target.closest("[data-dia]");if(it)abrirDetalle(it.dataset.dia,"hist");};
+$("#histList").onclick=e=>{
+  const b=e.target.closest("[data-deldia]");
+  if(b){const d=todosLosDias().find(x=>x.id===b.dataset.deldia);if(d)borraDia(d).then(ok=>{if(ok)renderHist();});return;}
+  const it=e.target.closest("[data-dia]");if(it)abrirDetalle(it.dataset.dia,"hist");};
 
 // ===== 6. DETALLE =====
 let DET=null;
@@ -737,29 +842,54 @@ function abrirDetalle(id,desde){
   $("#detQuien").textContent=DET.nombres.join(" y ");
   $("#detJor").textContent="Jornada "+jorDe(DET)+"%";
   $("#detPts").textContent=fmt(ptsDia(DET));
-  $("#detSub").textContent=`${DET.lugar} · ${nT(DET.tdcs.length)}`;
-  $("#detList").innerHTML=DET.tdcs.map(t=>filaTdc(t,false,true)).join("");
+  $("#detSub").textContent=`${DET.lugar} · ${nTD(DET)}`;
+  $("#detList").innerHTML=DET.tdcs.map(t=>filaTdc(t,true,true)).join("");
+  $("#detCount").textContent=nTD(DET);
+  $("#detTdcIn").value="";
   go("det");
 }
 $("#detBack").onclick=()=>go(detDesde);
-// Borrar un día entero (o solo una TDC) de cualquier fecha. Solo quita esos puntos; lo demás no cambia.
-function quitaDia(d){
-  if(d===S.dia)S.dia.tdcs=[];else S.hist=S.hist.filter(x=>x!==d);
+$("#detEdit").onclick=()=>{if(DET)abrirDia(true,DET);};
+$("#detTdcGo").onclick=()=>{
+  if(!DET)return;
+  const v=$("#detTdcIn").value.trim();
+  if(!v){toast("Escribe el número de TDC");return;}
+  const ya=DET.tdcs.find(t=>t.tdc===v);
+  if(ya)toast(`La TDC ${v} ya está en este día: puedes corregirla`);
+  abrirCodigos(ya||{tdc:v,codes:[]},DET);
+};
+$("#detTdcIn").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#detTdcGo").click();}};
+// Ventana propia para confirmar (funciona aunque el móvil bloquee las ventanas del navegador)
+let cfRes=null;
+function pregunta(tit,sub,btn){return new Promise(r=>{
+  if(cfRes)cfRes(false);cfRes=r;
+  $("#cfTit").textContent=tit;$("#cfSub").textContent=sub;$("#cfOk").textContent=btn||"Borrar";
+  const c=$("#cf");c.classList.remove("hide");requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add("open")));
+});}
+function cierraCf(v){const c=$("#cf");if(c.classList.contains("hide"))return false;c.classList.remove("open");setTimeout(()=>c.classList.add("hide"),250);const r=cfRes;cfRes=null;if(r)r(v);return true;}
+$("#cfOk").onclick=()=>cierraCf(true);$("#cfNo").onclick=()=>cierraCf(false);$("#cf .bg").onclick=()=>cierraCf(false);
+// ===== BORRAR una TDC o un día entero, de cualquier fecha (los puntos se recalculan solos) =====
+function quitaDia(d){if(d===S.dia)S.dia.tdcs=[];else S.hist=S.hist.filter(x=>x!==d);}
+async function borraTdc(d,id){
+  const t=d.tdcs.find(x=>x.id===id);if(!t)return false;
+  const cuando=d===S.dia?"de hoy":"del "+fcorta(d.fecha);
+  if(!await pregunta(`¿Borrar la TDC ${t.tdc} ${cuando}?`,esCita(t)?"Es una cita: no resta puntos. Las demás TDCs no cambian.":`Se restan sus ${fmt(ptsTdc(t))} pts. Las demás TDCs no cambian.`,"Borrar TDC"))return false;
+  d.tdcs=d.tdcs.filter(x=>x!==t);
+  if(!d.tdcs.length)quitaDia(d);
+  save();toast(`TDC ${t.tdc} borrada`);return true;
 }
 $("#detList").onclick=e=>{
-  const b=e.target.closest("[data-deltdc]");if(!b||!DET)return;
-  const t=DET.tdcs.find(x=>x.id===b.dataset.deltdc);if(!t)return;
-  if(!confirm(`¿Borrar la TDC ${t.tdc} del ${fcorta(DET.fecha)}?\nSe quitan sus ${fmt(sum(t.codes))} pts.`))return;
-  DET.tdcs=DET.tdcs.filter(x=>x!==t);
-  if(!DET.tdcs.length)quitaDia(DET);
-  save();toast(`TDC ${t.tdc} borrada`);
-  if(DET.tdcs.length)abrirDetalle(DET.id,detDesde);else go(detDesde);
-};
-$("#delDia").onclick=()=>{
   if(!DET)return;
-  if(!confirm(`¿Borrar el día ${fcorta(DET.fecha)} entero?\nSe quitan sus ${nT(DET.tdcs.length)} y ${fmt(ptsDia(DET))} pts.`))return;
-  quitaDia(DET);save();toast("Día borrado");go(detDesde);
+  const b=e.target.closest("[data-deltdc]");
+  if(b){borraTdc(DET,b.dataset.deltdc).then(ok=>{if(!ok)return;if(DET.tdcs.length)abrirDetalle(DET.id,detDesde);else go(detDesde);});return;}
+  const it=e.target.closest("[data-tdc]");
+  if(it)abrirCodigos(DET.tdcs.find(t=>t.id===it.dataset.tdc),DET);
 };
+async function borraDia(d){
+  if(!await pregunta(`¿Borrar el día ${fcorta(d.fecha)} entero?`,`Se restan sus ${nTD(d)} y ${fmt(ptsDia(d))} pts.`,"Borrar día"))return false;
+  quitaDia(d);save();toast("Día borrado");return true;
+}
+$("#delDia").onclick=async()=>{if(DET&&await borraDia(DET))go(detDesde);};
 
 // ===== PDF: la hoja "Fulla_Ruta" del Excel, igual, con los puntos en pequeño en Observaciones =====
 function imprimir(d){
@@ -771,7 +901,7 @@ function imprimir(d){
     return `<tr><td class="tdc">${esc(t.tdc)}</td>${cs.map(celda).join("")}<td class="pob">${esc(d.lugar)}</td></tr>`;
   });
   while(filas.length<FILAS)filas.push(`<tr><td class="tdc"></td>${"<td></td>".repeat(11)}<td class="pob"></td></tr>`);
-  const desglose=d.tdcs.map(t=>`${esc(t.tdc)}: ${fmt(sum(t.codes))}`).join(" · ");
+  const desglose=d.tdcs.map(t=>`${esc(t.tdc)}: ${esCita(t)?"cita":fmt(ptsTdc(t))}`).join(" · ");
   $("#print").innerHTML=`<div class="sheet">
    <div style="height:6pt"></div>
    <div class="rowh"><span style="left:2pt">TÉCNICO:</span><span class="hand" style="left:72pt">${esc(d.nombres.join(" / ").toUpperCase())}</span>
@@ -784,7 +914,7 @@ function imprimir(d){
      <tbody>${filas.join("")}</tbody>
    </table>
    <div class="obs"><b>OBSERVACIONES:</b>
-     <div class="pts">Puntos del día: <b style="font-size:8pt">${fmt(ptsDia(d))}</b> (${nT(d.tdcs.length)}) — ${desglose}</div></div>
+     <div class="pts">Puntos del día: <b style="font-size:8pt">${fmt(ptsDia(d))}</b> (${nTD(d)}) — ${desglose}</div></div>
   </div>`;
   const nombre=nombreArchivo(d);
   if(window.Android&&Android.imprimir){setTimeout(()=>Android.imprimir(nombre),80);return;}
@@ -839,7 +969,7 @@ function dibujaHoja(d){
   g.strokeRect(0,yObs,TW,66);
   g.textBaseline="top";txt("OBSERVACIONES:",3,yObs+2,14);
   g.textBaseline="alphabetic";
-  const linea=`Puntos del día: ${fmt(ptsDia(d))} (${nT(d.tdcs.length)}) — `+d.tdcs.map(t=>`${t.tdc}: ${fmt(sum(t.codes))}`).join(" · ");
+  const linea=`Puntos del día: ${fmt(ptsDia(d))} (${nTD(d)}) — `+d.tdcs.map(t=>`${t.tdc}: ${esCita(t)?"cita":fmt(ptsTdc(t))}`).join(" · ");
   g.font=`8px ${F}`;const lineas=[];let cur="";
   linea.split(" ").forEach(p=>{const n=cur?cur+" "+p:p;if(g.measureText(n).width>TW-8&&cur){lineas.push(cur);cur=p;}else cur=n;});
   if(cur)lineas.push(cur);
@@ -860,12 +990,13 @@ function imagen(d){
 
 // Botón "atrás" del móvil. Devuelve false si ya estás en la pantalla principal.
 function atras(){
+  if(cierraCf(false))return true;
   if(cierraMenu())return true;
   const v=vis();
   if(v==="cod"){$("#codBack").click();return true;}
   if(v==="det"){go(detDesde);return true;}
   if(v==="hist"||v==="res"){if(S.dia)go("tdc");else abrirDia(false);return true;}
-  if(v==="dia"&&editandoDia){go("tdc");return true;}
+  if(v==="dia"&&editandoDia){volverDeDia();return true;}
   return false;
 }
 
@@ -886,10 +1017,10 @@ function pintaIns(){
   $("#aInsTxt").textContent=S.ins?`Inspector ${S.ins}`:"Sin código de inspector";
   $("#aInsCard").classList.toggle("hide",!!S.ins);
 }
-$("#aEditIns").onclick=()=>{const c=$("#aInsCard");c.classList.toggle("hide");if(!c.classList.contains("hide")){$("#aInsIn").value=S.ins||"";$("#aInsIn").focus();}};
+$("#aEditIns").onclick=()=>{const c=$("#aInsCard");c.classList.toggle("hide");if(!c.classList.contains("hide")){$("#aInsIn").value=S.ins||"";}};
 function guardaIns(){
   const v=$("#aInsIn").value.trim();
-  if(!/^\d{4}$/.test(v)){toast("Pon 4 cifras");$("#aInsIn").focus();return;}
+  if(!/^\d{4}$/.test(v)){toast("Pon 4 cifras");return;}
   S.ins=v;save();document.activeElement.blur();pintaIns();if(ACT)pintaActa();toast("Código guardado");
 }
 $("#aInsOk").onmousedown=e=>e.preventDefault();
@@ -926,7 +1057,7 @@ async function copiarTexto(t){
 document.querySelectorAll("[data-copia]").forEach(b=>b.onclick=async()=>{
   if(!ACT)return;
   const k=b.dataset.copia,t=k==="5"?ACT[4]:k==="7"?textoActa(ACT):ACT[7];
-  if(t.includes("$$$$")){toast("Pon primero tu código de inspector");$("#aInsCard").classList.remove("hide");$("#aInsIn").focus();return;}
+  if(t.includes("$$$$")){toast("Pon primero tu código de inspector");$("#aInsCard").classList.remove("hide");return;}
   if(!await copiarTexto(t)){toast("No se pudo copiar");return;}
   document.querySelectorAll("[data-copia]").forEach(x=>{x.classList.remove("ok");x.querySelector(".cbtn span").textContent="Copiar";});
   b.classList.add("ok");b.querySelector(".cbtn span").textContent="Copiado";
@@ -938,6 +1069,35 @@ cambioDeDia();
 if(S.modo==="actas"){pintaIns();go("act");}
 else if(S.dia)go("tdc");else abrirDia(false);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.dia&&(S.dia.creado||S.dia.fecha)!==hoy()){cambioDeDia();if(vis()!=="act")abrirDia(false);}});
+</script>
+<style>
+#inst{position:fixed;left:12px;right:12px;bottom:calc(98px + env(safe-area-inset-bottom));z-index:45;max-width:496px;margin:0 auto;
+  background:#2a292b;border:1px solid #ff9d4d45;border-radius:18px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px #0008}
+#inst img{width:40px;height:40px;border-radius:10px;flex:none}
+#inst div{flex:1;min-width:0}#inst b{display:block;font-size:15px}#inst span{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+#inst .si{border:0;border-radius:12px;padding:10px 13px;font-weight:700;background:var(--grad);color:#1d1d1f;flex:none}
+#inst .no{border:0;background:none;color:var(--mut);font-size:20px;padding:4px 2px;flex:none}
+body.kb #inst{display:none}
+</style>
+<script>
+(function(){
+  if(!("serviceWorker" in navigator)||(location.protocol!=="https:"&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)))return;
+  navigator.serviceWorker.register("sw.js");
+  var yaApp=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  if(yaApp||localStorage.getItem("misrutas.instalar")==="no")return;
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);
+  function chip(texto,boton,accion){
+    var d=document.createElement("div");d.id="inst";
+    d.innerHTML='<img src="icon-192.png" alt=""><div><b>Instálala como app</b><span>'+texto+'</span></div>'+(boton?'<button class="si">'+boton+'</button>':'')+'<button class="no" title="Cerrar">×</button>';
+    document.body.appendChild(d);
+    d.querySelector(".no").onclick=function(){localStorage.setItem("misrutas.instalar","no");d.remove();};
+    if(boton)d.querySelector(".si").onclick=function(){accion();d.remove();};
+  }
+  var ev=null;
+  addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;
+    if(!document.getElementById("inst"))chip("Icono en tu pantalla de inicio y funciona sin internet.","Instalar",function(){ev.prompt();});});
+  if(ios)setTimeout(function(){chip("En Safari: pulsa Compartir y luego «Añadir a pantalla de inicio».");},1500);
+})();
 </script>
 </body>
 </html>
