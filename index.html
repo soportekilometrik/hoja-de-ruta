@@ -746,7 +746,7 @@ $("#prevSi").onmousedown=e=>e.preventDefault();
 $("#prevNo").onmousedown=e=>e.preventDefault();
 $("#prevSi").onclick=()=>{
   if(!PREV)return;
-  PREV.codes.forEach(c=>{if(!C.codes.includes(c))C.codes.push(c);});
+  C.codes.push(...PREV.codes);
   $("#prev").classList.add("hide");renderCod();
   toast(`Códigos de la TDC ${PREV.tdc} puestos · ahora puedes quitar o añadir`);
 };
@@ -767,7 +767,8 @@ function anadirEscrito(){
     if(!confirm(`El código ${v} no está en la tabla de puntos.\n¿Añadirlo igualmente? (contará 0 puntos)`))return;
     c=v.toUpperCase();
   }
-  if(C.codes.includes(c))toast(`El ${c} ya está puesto`);else C.codes.push(c);
+  if(!ponCodigo(c))toast(`${c} ya está puesto`);
+  else{const n=veces(c);if(n>1)toast(`${c} puesto ${n} veces · ${fmt(pts(c)*n)} pts`);}
   $("#codIn").value="";pista();renderCod();
 }
 $("#codIn").oninput=pista;
@@ -777,8 +778,11 @@ $("#vBtn").onmousedown=e=>e.preventDefault();
 $("#codAdd").onclick=anadirEscrito;
 $("#vBtn").onclick=()=>{const i=$("#codIn");if(!/>v$/i.test(i.value))i.value=i.value.trim()+">V";pista();};
 
+// Cuántas veces está un código en la TDC. Los códigos se pueden repetir; CITA y AVISO no.
+const veces=c=>C.codes.filter(x=>x===c).length;
+function ponCodigo(c){if(MARCAS.includes(c)&&C.codes.includes(c))return false;C.codes.push(c);return true;}
 function renderSel(){
-  $("#sel").innerHTML=C.codes.length?C.codes.map(c=>`<button class="chip" data-rm="${esc(c)}">${esc(c)} <small>${fmt(pts(c))}</small><i>✕</i></button>`).join("")
+  $("#sel").innerHTML=C.codes.length?C.codes.map((c,k)=>`<button class="chip" data-rm="${k}">${esc(c)} <small>${fmt(pts(c))}</small><i>✕</i></button>`).join("")
     :`<span style="color:var(--mut);font-size:13.5px">Sin códigos todavía</span>`;
   $("#selPts").textContent=C.codes.includes("CITA")?"Cita · 0 pts":fmt(sum(C.codes))+" pts";
   $("#listo").disabled=!C.codes.length;
@@ -787,7 +791,7 @@ function renderLista(){
   const q=norm($("#q").value.trim());
   const lista=PUNTOS.filter(([c,d])=>!q||norm(c).includes(q)||norm(d).includes(q));
   $("#nRes").textContent=q?(lista.length?lista.length+(lista.length===1?" encontrado":" encontrados"):"nada"):PUNTOS.length+" códigos";
-  $("#all").innerHTML=lista.length?lista.map(([c,d,p])=>`<div class="crow${C.codes.includes(c)?" on":""}" data-c="${esc(c)}"><b>${esc(c)}</b><span class="d">${esc(d)}</span><span class="p">${fmt(p)}</span></div>`).join("")
+  $("#all").innerHTML=lista.length?lista.map(([c,d,p])=>`<div class="crow${C.codes.includes(c)?" on":""}" data-c="${esc(c)}"><b>${esc(c)}${veces(c)>1?` <small style="color:var(--txt)">×${veces(c)}</small>`:""}</b><span class="d">${esc(d)}</span><span class="p">${fmt(p)}</span></div>`).join("")
     :`<div class="empty">Ningún código con «${esc($("#q").value.trim())}»</div>`;
 }
 function renderCod(){renderSel();renderLista();}
@@ -796,10 +800,11 @@ $("#q").onkeydown=e=>{if(e.key==="Enter")e.target.blur();};
 $("#all").onclick=e=>{
   const r=e.target.closest("[data-c]");if(!r)return;
   const c=r.dataset.c;
-  if(C.codes.includes(c))C.codes=C.codes.filter(x=>x!==c);else{C.codes.push(c);toast(`${c} añadido · ${fmt(pts(c))} pts`);}
-  renderSel();r.classList.toggle("on",C.codes.includes(c));
+  if(!ponCodigo(c)){toast(`${c} ya está puesto · quítalo con su ✕`);return;}
+  const n=veces(c);toast(n>1?`${c} añadido otra vez · ${n} veces`:`${c} añadido · ${fmt(pts(c))} pts`);
+  renderCod();
 };
-$("#sel").onclick=e=>{const b=e.target.closest("[data-rm]");if(!b)return;C.codes=C.codes.filter(x=>x!==b.dataset.rm);renderCod();};
+$("#sel").onclick=e=>{const b=e.target.closest("[data-rm]");if(!b)return;C.codes.splice(+b.dataset.rm,1);renderCod();};
 // Vuelve a donde estabas: a "Hoy" o al día del histórico que estabas mirando
 function vuelveDeCodigos(){if(C&&C.pasado){if(C.dia.tdcs.length)abrirDetalle(C.dia.id,detDesde);else go(detDesde);}else go("tdc");}
 $("#codBack").onclick=()=>{if(C.codes.length&&!C.id&&!confirm("¿Salir sin guardar esta TDC?"))return;vuelveDeCodigos();};
